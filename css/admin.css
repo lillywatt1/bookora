@@ -1,0 +1,62 @@
+/* =========================================================
+   EMARSTECH BOOKORA — ADMIN PANEL STYLES
+   ========================================================= */
+
+.admin-login {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 30px;
+  max-width: 420px;
+  margin: 40px auto;
+  text-align: center;
+}
+.admin-lock {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: pop .4s ease;
+}
+.admin-login h2 { font-size: 1.3rem; margin-bottom: 6px; }
+.admin-login p { color: var(--muted); font-size: .88rem; margin-bottom: 22px; }
+.admin-login .field { text-align: left; margin-bottom: 18px; }
+
+.admin-hint {
+  font-size: .76rem;
+  color: var(--muted);
+  margin-top: 18px;
+  line-height: 1.5;
+}
+.admin-hint code {
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: .74rem;
+  color: var(--primary);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin: 28px auto 0;
+  max-width: 720px;
+}
+.admin-stat {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+  text-align: center;
+}
+.admin-stat b { display: block; font-size: 1.6rem; color: var(--primary); }
+.admin-stat span { font-size: .78rem; color: var(--muted); }
+
+.shake { animation: shake .35s ease; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}

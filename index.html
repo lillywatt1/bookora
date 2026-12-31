@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Bookora — Appointment Booking</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand" onclick="showView('home')">
+      <div class="logo">B</div>
+      <div>
+        <h1> Bookora</h1>
+        <span>Book • Confirm • Relax</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="active" data-nav="home" onclick="showView('home')">🏠 Home</button>
+      <button data-nav="book" onclick="showView('book')">📅 Book Appointment</button>
+      <button data-nav="bookings" onclick="showView('bookings')">📋 My Bookings</button>
+      <button class="theme-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= VIEW: HOME ================= -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-text">
+        <h2>Book Your Appointment in Seconds</h2>
+        <p>Choose a service, pick a time that suits you, and get an instant email confirmation. No queues. No stress.</p>
+        <div class="hero-cta">
+          <button class="btn btn-white" onclick="showView('book')">📅 Book Now</button>
+          <button class="btn btn-outline-white" onclick="showView('bookings')">📋 My Bookings</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-slot">
+          <div><small>Today</small>10:00 AM — Consultation</div>
+          <span class="tick">✓ Confirmed</span>
+        </div>
+        <div class="hero-slot">
+          <div><small>Today</small>02:30 PM — Tech Support</div>
+          <span class="tick">✓ Confirmed</span>
+        </div>
+        <div class="hero-slot">
+          <div><small>Tomorrow</small>11:00 AM — Tutorial</div>
+          <span class="tick">✓ Confirmed</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h3>Available Services</h3>
+      <p>Pick a service to start your booking</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </section>
+
+  <!-- ================= VIEW: BOOK ================= -->
+  <section class="view" id="view-book">
+    <div class="booking-card">
+      <div class="steps-bar">
+        <div class="step-dot active" id="dot1">1. Service</div>
+        <div class="step-dot" id="dot2">2. Date & Time</div>
+        <div class="step-dot" id="dot3">3. Your Details</div>
+        <div class="step-dot" id="dot4">4. Confirm</div>
+      </div>
+
+      <!-- STEP 1: SERVICE -->
+      <div class="step-pane active" id="pane1">
+        <h3>What service do you need?</h3>
+        <p class="hint">Type the service you want — or pick a common suggestion below.</p>
+
+        <div class="field">
+          <label for="serviceInput">Service Name *</label>
+          <input type="text" id="serviceInput" list="serviceSuggestions"
+                 placeholder="e.g. Tech Support, Private Tutorial, CV Review…"
+                 autocomplete="off">
+          <datalist id="serviceSuggestions"></datalist>
+          <div class="err" id="errService">Please tell us what service you need.</div>
+        </div>
+
+        <div class="field">
+          <label for="serviceDesc">Brief description (optional)</label>
+          <textarea id="serviceDesc" rows="2"
+                    placeholder="Tell us more about what you need — e.g. 'My laptop won't boot and I need data recovered'"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="priceNote">Budget / expected price (optional)</label>
+          <input type="text" id="priceNote" placeholder="e.g. ₦3,000 or 'Flexible' or 'Free'">
+        </div>
+
+        <div class="suggestion-chips" id="serviceChips"></div>
+
+        <div class="form-nav">
+          <span></span>
+          <button class="btn btn-primary" onclick="goStep(2)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: DATE & TIME -->
+      <div class="step-pane" id="pane2">
+        <h3>Pick a Date & Time</h3>
+        <p class="hint">Tell us when you'd like your appointment — we'll confirm availability.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="bookDate">Preferred Date *</label>
+            <input type="date" id="bookDate">
+            <div class="err" id="errDate">Please choose a valid date (today or later).</div>
+          </div>
+          <div class="field">
+            <label for="bookTime">Preferred Time *</label>
+            <input type="time" id="bookTime" min="08:00" max="20:00" step="900">
+            <div class="err" id="errTime">Please choose a time between 5:00 AM and 9:00 PM.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="duration">How long do you need? (optional)</label>
+          <input type="text" id="duration" placeholder="e.g. 45 minutes, 2 hours, 'As long as needed'">
+        </div>
+
+        <div class="field">
+          <label for="mode">How would you like to meet? (optional)</label>
+          <input type="text" id="mode" placeholder="e.g. In-person, Zoom, Google Meet, Phone call, WhatsApp video">
+        </div>
+
+        <div class="field">
+          <label for="timeNote">Time flexibility (optional)</label>
+          <input type="text" id="timeNote" placeholder="e.g. 'Any time after 2pm works too'">
+          <div class="slot-note">
+            🕒 We're open 5:00 AM – 9:00 PM, any day of the week. If your exact time
+            isn't available, we'll contact you to reschedule.
+          </div>
+        </div>
+
+        <div id="conflictWarning" class="slot-note" style="display:none;color:var(--danger);font-weight:600;background:var(--danger-bg);padding:10px 14px;border-radius:9px;margin-top:6px;"></div>
+
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="goStep(1)">← Back</button>
+          <button class="btn btn-primary" onclick="goStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: DETAILS -->
+      <div class="step-pane" id="pane3">
+        <h3>Your Details</h3>
+        <p class="hint">We'll send your confirmation to this email.</p>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. Ada Obi" autocomplete="name">
+            <div class="err" id="errName">Please enter your full name.</div>
+          </div>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+            <div class="err" id="errEmail">Please enter a valid email address.</div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" placeholder="+234 800 000 0000" autocomplete="tel">
+            <div class="err" id="errPhone">Please enter your phone number.</div>
+          </div>
+          <div class="field">
+            <label for="organization">Organisation / School (optional)</label>
+            <input type="text" id="organization" placeholder="e.g. AAUA, EmarsTech Ltd, Self" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Additional Notes (optional)</label>
+          <textarea id="notes" rows="3" placeholder="Anything we should know before your visit?"></textarea>
+        </div>
+
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="goStep(2)">← Back</button>
+          <button class="btn btn-primary" onclick="goStep(4)">Review →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: CONFIRM -->
+      <div class="step-pane" id="pane4">
+        <h3>Confirm Your Booking</h3>
+        <p class="hint">Please review your details before confirming.</p>
+        <div class="summary" id="bookingSummary"></div>
+        <div class="form-nav">
+          <button class="btn btn-outline" onclick="goStep(3)">← Back</button>
+          <button class="btn btn-primary" id="confirmBookBtn" onclick="submitBooking()">✅ Confirm Booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW: CONFIRMATION ================= -->
+  <section class="view" id="view-confirm">
+    <div class="confirm-box">
+      <div class="confirm-icon">✓</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Your appointment has been saved. A confirmation email is on its way.</p>
+
+      <div class="email-status" id="emailStatus" style="display:none"></div>
+
+      <div class="ticket" id="ticketBox"></div>
+
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="showView('bookings')">📋 View My Bookings</button>
+        <button class="btn btn-outline" onclick="startNewBooking()">📅 Book Another</button>
+        <button class="btn btn-ghost" onclick="showView('home')">🏠 Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIEW: MY BOOKINGS ================= -->
+  <section class="view" id="view-bookings">
+    <div class="section-head">
+      <h3>📋 My Bookings</h3>
+      <p>All your appointments, saved in this browser</p>
+    </div>
+    <div id="bookingsList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <div class="footer-logo">B</div>
+        <div>
+          <h4> Bookora</h4>
+          <span>Book • Confirm • Relax</span>
+        </div>
+      </div>
+      <p>A simple, fast appointment booking platform. Choose a service, pick a time, and receive an instant email confirmation — all in your browser, no app required.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a onclick="showView('home')">🏠 Home</a></li>
+        <li><a onclick="showView('book')">📅 Book Appointment</a></li>
+        <li><a onclick="showView('bookings')">📋 My Bookings</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul id="footerServices"></ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li>📧 <span>emarstechdigitalsolutions@gmail.com</span></li>
+        <li>📱 <span>+234 9065160647</span></li>
+        <li>📍 <span>Akungba-Akoko, Ondo State, Nigeria</span></li>
+        <li>🕒 <span>Mon – Sun, 5am – 9pm</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © <span id="footerYear"></span> <a href="#" onclick="showView('home');return false;"> Bookora</a>. All rights reserved.
+    <span style="display:block;margin-top:8px">
+      <a href="privacy.html">Privacy Policy</a> •
+      <a href="terms.html">Terms of Service</a>
+    </span>
+  </div>
+</footer>
+
+<div class="overlay" id="confirmOverlay">
+  <div class="modal">
+    <h3 id="modalTitle">Cancel booking?</h3>
+    <p id="modalText">This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal()">Keep it</button>
+      <button class="btn btn-danger" id="modalYes">Yes, cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

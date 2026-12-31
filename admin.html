@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Bookora</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body> 
+
+<header>
+  <div class="nav">
+    <div class="brand" onclick="window.location.href='index.html'">
+      <div class="logo">B</div>
+      <div>
+        <h1> Bookora</h1>
+        <span>Admin Panel</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button onclick="window.location.href='index.html'">🏠 Back to Site</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= LOGIN GATE ================= -->
+  <section id="loginView" class="view active">
+    <div class="admin-login">
+      <div class="admin-lock">🔐</div>
+      <h2>Admin Access</h2>
+      <p>Enter the admin password to manage email settings.</p>
+
+      <div class="field">
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter admin password"
+               autocomplete="off" onkeydown="if(event.key==='Enter')tryLogin()">
+        <div class="err" id="loginErr">Incorrect password. Please try again.</div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%" onclick="tryLogin()">
+        🔓 Unlock Admin Panel
+      </button>
+
+      <p class="admin-hint">
+        Forgot password? The default password is set in <code>js/admin.js</code>
+        — change it there before publishing.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN PANEL ================= -->
+  <section id="adminView" class="view">
+    <div class="section-head" style="margin-top:0">
+      <h3>⚙️ Email Setup</h3>
+      <p>Configure EmailJS so booking confirmations are actually sent</p>
+    </div>
+
+    <div class="settings-card">
+      <p class="hint">
+        Create a free account at
+        <a href="https://www.emailjs.com/" target="_blank" rel="noopener">EmailJS.com</a>,
+        connect an email service, create a template with the variables
+        <code>to_email</code>, <code>to_name</code>, <code>booking_ref</code>,
+        <code>service</code>, <code>date</code>, <code>time</code>, <code>mode</code>,
+        <code>phone</code>, <code>price</code>, <code>notes</code>, then paste your
+        IDs below. Every booking will be sent to BOTH the customer AND the admin email.
+      </p>
+
+      <div class="field">
+        <label for="serviceId">EmailJS Service ID</label>
+        <input type="text" id="serviceId" placeholder="e.g. service_xxxxxxx">
+      </div>
+      <div class="field">
+        <label for="templateId">EmailJS Template ID</label>
+        <input type="text" id="templateId" placeholder="e.g. template_xxxxxxx">
+      </div>
+      <div class="field">
+        <label for="publicKey">EmailJS Public Key</label>
+        <input type="text" id="publicKey" placeholder="e.g. AbCdEfGhIjKlMnOp">
+      </div>
+
+      <div class="field">
+        <label for="adminEmail">Admin Notification Email *</label>
+        <input type="email" id="adminEmail" placeholder="bookings@emarstech.com">
+        <div class="slot-note">
+          📥 Every new booking will be sent to this address (in addition to the customer's email).
+        </div>
+      </div>
+
+      <div class="form-nav" style="justify-content:flex-start">
+        <button class="btn btn-primary" onclick="saveEmailSettings()">💾 Save Settings</button>
+        <button class="btn btn-outline" onclick="testEmail()">📧 Send Test Email</button>
+        <button class="btn btn-ghost" onclick="lockAdmin()">🔒 Lock Panel</button>
+      </div>
+      <div id="settingsMsg" style="margin-top:14px;font-size:.85rem;font-weight:600"></div>
+    </div>
+
+    <div class="admin-stats" id="adminStats"></div>
+
+    <div class="section-head" style="margin-top:40px">
+      <h3>📥 All Bookings Inbox</h3>
+      <p>Every booking submitted through the site</p>
+    </div>
+
+    <div id="adminBookingsList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-bottom">
+    © <span id="footerYear"></span>  Bookora — Admin Panel
+  </div>
+</footer>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
