@@ -4,12 +4,12 @@
 
 /* 1. DATA */
 const SERVICE_SUGGESTIONS = [
-  { id: "consult", emoji: "💬", name: "General Consultation", desc: "Talk to an advisor about anything" },
-  { id: "tech", emoji: "🛠️", name: "Tech Support", desc: "Laptop, phone, software, network help" },
-  { id: "tutorial", emoji: "📚", name: "Private Tutorial", desc: "One-on-one tutoring" },
-  { id: "design", emoji: "🎨", name: "Design Review", desc: "Feedback on your design project" },
-  { id: "interview", emoji: "🎯", name: "Mock Interview", desc: "Practice interview with feedback" },
-  { id: "repair", emoji: "🔧", name: "Device Repair", desc: "Diagnosis and repair" }
+  { id: "consult", emoji: "💬", name: "General Consultation", desc: "Talk to an advisor about anything",price: "free" },
+  { id: "tech", emoji: "🛠️", name: "Tech Support", desc: "Laptop, phone, software, network help",price: "free" },
+  { id: "tutorial", emoji: "📚", name: "Private Tutorial", desc: "One-on-one tutoring",price: "free" },
+  { id: "design", emoji: "🎨", name: "Design Review", desc: "Feedback on your design project",price: "free" },
+  { id: "interview", emoji: "🎯", name: "Mock Interview", desc: "Practice interview with feedback" ,price: "free" },
+  { id: "repair", emoji: "🔧", name: "Device Repair", desc: "Diagnosis and repair",price: "free" }
 ];
 
 const KEYS = {
