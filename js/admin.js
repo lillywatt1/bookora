@@ -42,6 +42,8 @@ function tryLogin() {
   }
 }
 
+const ADMIN_PASSWORD = "bookora-admin-2026";
+
 function enterAdmin() {
   showView("adminView");
   populateSettings();
